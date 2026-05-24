@@ -1,0 +1,35 @@
+services:
+  nginx:
+    build: ./nginx
+    container_name: stocksync_nginx
+    restart: always
+    ports:
+      - "8000:80"
+    depends_on:
+      - flask
+
+  flask:
+    build: ./flask
+    container_name: stocksync_flask
+    restart: always
+    environment:
+      - APP_NAME=StockSync
+    expose:
+      - "8080"
+    depends_on:
+      - mysql
+
+  mysql:
+    image: mysql:8.0
+    container_name: stocksync_mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: stocksync_db
+      MYSQL_USER: stock_user
+      MYSQL_PASSWORD: stock_password
+    ports:
+      - "3306:3306"
+    volumes:
+      # Montamos el script para que cree la tabla al iniciar
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql

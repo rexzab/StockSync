@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+    <h1>Panel de Control</h1>
+    <p>Desarrollado por: Ricardo Antonio Sabido Gonzalez, Ramirez Mora Carolina y Leon Perez Aaron Rodrigo</p>
+    <table>
+        <tr><th>ID</th><th>Producto</th><th>Stock</th><th>Acciones</th></tr>
+        {% for item in inventario %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.nombre }}</td>
+            <td><strong>{{ item.stock }}</strong></td>
+            <td>
+                <form action="/actualizar/{{ item.id }}" method="POST" class="form-inline">
+                    <input type="number" name="nuevo_stock" value="{{ item.stock }}" style="width: 80px;" required>
+                    <button type="submit" class="btn btn-update">Actualizar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+<div class="box">
+    <h3>Altas de Inventario</h3>
+    <form action="/agregar" method="POST" class="form-inline">
+        <input type="text" name="nombre" placeholder="Nombre del producto" required>
+        <input type="number" name="stock" placeholder="Stock inicial" required>
+        <button type="submit" class="btn btn-add">Guardar</button>
+    </form>
+</div>
+{% endblock %}

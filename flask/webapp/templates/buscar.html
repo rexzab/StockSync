@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+    <h2>Búsqueda de Productos</h2>
+    <form action="/buscar" method="GET" class="form-inline">
+        <input type="text" name="q" placeholder="Ej. Laptop..." value="{{ query }}" required>
+        <button type="submit" class="btn btn-primary">Buscar</button>
+    </form>
+    
+    {% if resultados is not none %}
+        <h3 style="margin-top: 30px;">Resultados:</h3>
+        <table>
+            <tr><th>ID</th><th>Producto</th><th>Stock Disponible</th></tr>
+            {% for item in resultados %}
+            <tr><td>{{ item.id }}</td><td>{{ item.nombre }}</td><td>{{ item.stock }}</td></tr>
+            {% else %}
+            <tr><td colspan="3">No se encontraron productos.</td></tr>
+            {% endfor %}
+        </table>
+    {% endif %}
+</div>
+{% endblock %}

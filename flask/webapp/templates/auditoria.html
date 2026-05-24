@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+    <h2>Historial y Auditoría</h2>
+    <p>Registro de movimientos de inventario. El sistema marca como inusuales las salidas mayores a 20 unidades de golpe.</p>
+    <table>
+        <tr><th>Fecha</th><th>Producto ID</th><th>Tipo</th><th>Cantidad</th><th>Estado</th></tr>
+        {% for mov in movimientos %}
+        <tr>
+            <td>{{ mov.fecha }}</td>
+            <td>{{ mov.producto_id }}</td>
+            <td>{{ mov.tipo_movimiento }}</td>
+            <td>{{ mov.cantidad }}</td>
+            <td>
+                {% if mov.movimiento_inusual %}
+                    <span class="alerta">Movimiento Inusual</span>
+                {% else %}
+                    Normal
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5">No hay movimientos registrados.</td></tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

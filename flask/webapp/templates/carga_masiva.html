@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="box">
+    <h2>Carga Masiva de Datos (JSON)</h2>
+    <p>Sube un archivo .json con un arreglo de productos para ingresarlos al sistema de golpe.</p>
+    <form action="/carga-masiva" method="POST" enctype="multipart/form-data" class="form-inline">
+        <input type="file" name="archivo" accept=".json" required>
+        <button type="submit" class="btn btn-add">Procesar Archivo</button>
+    </form>
+</div>
+{% endblock %}
